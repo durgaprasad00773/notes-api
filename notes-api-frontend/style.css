@@ -1,0 +1,199 @@
+/* =========================
+   GLOBAL RESET + THEME
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.25s ease-in-out;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #f1f5f9;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(30, 41, 59, 0.6);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    backdrop-filter: blur(10px);
+}
+
+/* Inputs */
+input, textarea {
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #e2e8f0;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+/* Textarea */
+textarea {
+    min-height: 120px;
+    resize: none;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    padding: 12px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   NOTES CARD
+========================= */
+
+.note {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid #334155;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    /* animation */
+    animation: fadeUp 0.4s ease-in-out;
+}
+
+/* Hover effect */
+.note:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Note title */
+.note h3 {
+    margin-bottom: 10px;
+    color: #f1f5f9;
+    font-size: 18px;
+}
+
+/* Note content */
+.note p {
+    margin: 0;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   MODAL BACKDROP
+========================= */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* hidden state */
+.hidden {
+    display: none;
+}
+
+/* Modal box */
+.modal-content {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    width: 400px;
+    border: 1px solid #334155;
+    animation: fadeUp 0.3s ease;
+}
+
+/* Modal inputs */
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Buttons */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.cancel {
+    background: #ef4444;
+}
