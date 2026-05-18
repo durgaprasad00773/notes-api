@@ -9,7 +9,7 @@ const createNote = async (req, res) => {
     }
 
     try{
-        const savedNote = await Note.create({title, content});
+        const savedNote = await Note.create({title, content, user : req.user.id});
         res.status(201).json({
             success: true,
             message : "Note created successfully",
@@ -28,7 +28,7 @@ const createNote = async (req, res) => {
 
 const getAllNotes = async(req, res) => {
     try{
-        const notes = await Note.find();
+        const notes = await Note.find({user : req.user.id}).sort({createdAt : -1});
         res.status(200).json({
             success: true,
             message : "Notes retrieved successfully",
@@ -49,7 +49,10 @@ const getAllNotes = async(req, res) => {
 const getNoteById = async(req, res) => {
     const {id} = req.params;
     try{
-        const note = await Note.findById(id);
+        const note = await Note.findOne({
+            _id: id,
+            user: req.user.id
+        });
         if(!note) {
             return res.status(404).json({
                 success: false,
@@ -75,7 +78,10 @@ const updateNote = async(req, res) => {
     const {id} = req.params;
     const {title, content} = req.body;
     try{
-        const updatedNote = await Note.findByIdAndUpdate(id, {title, content}, {new : true});
+        const updatedNote = await Note.findOneAndUpdate({
+            _id: id,
+            user: req.user.id
+        }, {title, content}, {new : true});
         if(!updatedNote)
         {
             return res.status(404).json({
@@ -100,8 +106,11 @@ const updateNote = async(req, res) => {
 
 const deleteNote = async(req, res) => {
     const {id} = req.params;
-    const deleteNote = await Note.findByIdAndDelete(id);
-    if(!deleteNote)
+    const deletedNote = await Note.findOneAndDelete({
+        _id: id,
+        user: req.user.id
+    });
+    if(!deletedNote)
     {
         return res.status(404).json({
             success : false,
